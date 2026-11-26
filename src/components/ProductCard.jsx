@@ -18,7 +18,9 @@ function ProductCard({ product }) {
 
   // Add product to wishlist
   const handleAddToWishlist = () => {
-    const alreadyAdded = wishlistItems.some((item) => item.id === product.id);
+    const alreadyAdded = wishlistItems.some(
+      (item) => item.id === product.id
+    );
 
     if (alreadyAdded) {
       toast("Already in your wishlist!");
@@ -31,7 +33,10 @@ function ProductCard({ product }) {
 
   return (
     <div className="bg-white rounded-xl shadow-sm hover:shadow-lg transition p-4">
-      <Link to={`/product/${product.id}`}>
+      <Link
+        to={`/product/${product.id}`}
+        state={{ product }}
+      >
         <div className="h-48 flex items-center justify-center mb-4">
           <img
             src={product.image}
@@ -45,7 +50,9 @@ function ProductCard({ product }) {
         </h2>
       </Link>
 
-      <p className="text-primary text-xl font-bold mt-3">${product.price}</p>
+      <p className="text-primary text-xl font-bold mt-3">
+        ${product.price}
+      </p>
 
       <div className="flex flex-col gap-2 mt-4">
         <button

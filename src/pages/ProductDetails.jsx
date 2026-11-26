@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useLocation } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 
 import { addToCart } from "../features/cart/cartSlice";
@@ -7,16 +7,16 @@ import toast from "react-hot-toast";
 
 function ProductDetails() {
   const { id } = useParams();
+  const location = useLocation();
   const dispatch = useDispatch();
 
-  // Get products from Redux store
-  const products = useSelector((state) => state.products.products);
+  // Get product from navigation state
+  const product = location.state?.product;
 
-  // Find the selected product
-  const product = products.find((item) => item.id === Number(id));
-
-  // Get wishlist items
-  const wishlistItems = useSelector((state) => state.wishlist.items);
+  // Get wishlist items from Redux
+  const wishlistItems = useSelector(
+    (state) => state.wishlist.items
+  );
 
   // Add product to cart
   const handleAddToCart = () => {
@@ -40,11 +40,20 @@ function ProductDetails() {
   };
 
   // Product not found
-  if (!product) {
+  if (!product || product.id !== Number(id)) {
     return (
-      <p className="text-center text-red-600 py-20">
-        Product not found.
-      </p>
+      <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50">
+        <h2 className="text-2xl font-bold text-gray-800">
+          Product not found.
+        </h2>
+
+        <Link
+          to="/"
+          className="text-primary font-semibold mt-4"
+        >
+          ← Back to Home
+        </Link>
+      </div>
     );
   }
 
@@ -56,6 +65,7 @@ function ProductDetails() {
         </Link>
 
         <div className="bg-white rounded-xl shadow-sm p-6 mt-6 grid grid-cols-1 md:grid-cols-2 gap-10">
+          {/* Product Image */}
           <div className="flex items-center justify-center">
             <img
               src={product.image}
@@ -64,6 +74,7 @@ function ProductDetails() {
             />
           </div>
 
+          {/* Product Information */}
           <div>
             <p className="text-sm text-gray-500 capitalize">
               {product.category}
@@ -81,6 +92,7 @@ function ProductDetails() {
               {product.description}
             </p>
 
+            {/* Action Buttons */}
             <div className="flex flex-wrap gap-3 mt-8">
               <button
                 onClick={handleAddToCart}
